@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizar Números</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="main-wrapper">
+    <div class="container">
+        <h1>Analizador de Números</h1>
+        <p class="subtitle">El sistema deberá permitir que el usuario ingrese valores en una lista de números desde un formulario web y el sistema procese la información utilizando programación en Python.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="numeros">Ingrese una lista de números separados por comas:</label>
+            <input type="text" id="numeros" name="numeros" placeholder="Ejemplo: 2, 3, 5, 11, 22, 1" value="{{ entrada_usuario }}" required>
+            <button type="submit">Procesar Información</button>
+        </form>
+    </div>
+    {% if mostrar_resultados %}
+    <div class="resultados-section">
+        <h2>Resultados del Procesamiento</h2>
+        {% if error %}
+            <div class="container error-box">
+                <p class="error-msg">{{ error }}</p>
+            </div>
+        {% else %}
+            <div class="resultados-grid">
+                <div class="resultados-col">
+                    <div class="item"><span class="label">Suma total de los números</span>{{ suma }}</div>
+                    <div class="item"><span class="label">Promedio aritmético</span>{{ promedio }}</div>
+                    <div class="item"><span class="label">Número mayor (Máximo)</span>{{ mayor }}</div>
+                    <div class="item"><span class="label">Número menor (Mínimo)</span>{{ menor }}</div>
+                </div>
+                <div class="resultados-col">
+                    <div class="item"><span class="label">Lista de números pares (Filter)</span>{{ pares }}</div>
+                    <div class="item"><span class="label">Lista de números impares (Filter)</span>{{ impares }}</div>
+                    <div class="item"><span class="label">Lista elevada al cuadrado (Map)</span>{{ cuadrados }}</div>
+                    <div class="item"><span class="label">Valores mayores a 10 (Orden Superior)</span>{{ mayores_a_diez }}</div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
